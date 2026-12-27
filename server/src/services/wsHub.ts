@@ -3,6 +3,7 @@ import { URL } from 'node:url';
 import { WebSocket, WebSocketServer } from 'ws';
 import { Redis } from 'ioredis';
 import { env } from '../config/env.js';
+import { connectMongo } from '../db/mongo.js';
 import { Ball } from '../models/Ball.js';
 
 interface ClientEntry {
@@ -113,6 +114,7 @@ export class WsHub {
     // If client passes ?since=<seq>, strictly replay every missed ball in ascending order BEFORE live ones
     if (sinceSeq !== null) {
       try {
+        await connectMongo();
         const missed = await Ball.find({ matchId, seq: { $gt: sinceSeq } })
           .sort({ seq: 1 })
           .lean();
