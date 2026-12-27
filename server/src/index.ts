@@ -22,6 +22,11 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+
+app.get("/", (req, res) => {
+    res.send("Cricket Live Backend is Running!");
+});
+
 // Contract health check
 app.get('/api/health', (_req, res) => {
   res.json({
