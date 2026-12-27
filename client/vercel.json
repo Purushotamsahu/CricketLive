@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/:path*", "destination": "https://cricket-live-ifba.vercel.app/api/:path*" },
+    { "source": "/ws", "destination": "https://cricket-live-ifba.vercel.app/ws" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

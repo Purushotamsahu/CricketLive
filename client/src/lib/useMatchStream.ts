@@ -144,7 +144,10 @@ export function useMatchStream(matchId: string): UseMatchStreamResult {
       if (!active) return;
       const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
       const since = lastSeqRef.current;
-      const wsBase = (import.meta.env.VITE_WS_BASE || '').replace(/\/+$/, '');
+      const envWsBase = (import.meta.env.VITE_WS_BASE || '').replace(/\/+$/, '');
+      const wsBase =
+        envWsBase ||
+        (window.location.hostname.endsWith('.vercel.app') ? 'wss://cricket-live-ifba.vercel.app' : '');
       const wsUrl = wsBase
         ? `${wsBase}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`
         : `${protocol}://${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${since}`;

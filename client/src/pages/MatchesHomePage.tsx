@@ -18,7 +18,7 @@ export function MatchesHomePage() {
         .getMatches()
         .then((res) => {
           if (!active) return;
-          setMatches(res.matches);
+          setMatches(Array.isArray(res.matches) ? res.matches : []);
           setError(null);
         })
         .catch((err) => {
