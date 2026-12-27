@@ -1,0 +1,52 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  api-1:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      PORT: "4000"
+      INSTANCE_ID: "api-1"
+      MONGODB_URI: mongodb://mongo:27017/krikbuzz_live
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: krikbuzz-docker-demo-secret-change-in-prod
+      SIMULATOR_INTERVAL_MS: "3000"
+      AUTO_START_SIMULATOR: "true"
+      CORS_ORIGIN: "*"
+    ports:
+      - "4001:4000"
+    depends_on:
+      - mongo
+      - redis
+
+  api-2:
+    build: ./server
+    restart: unless-stopped
+    environment:
+      PORT: "4000"
+      INSTANCE_ID: "api-2"
+      MONGODB_URI: mongodb://mongo:27017/krikbuzz_live
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: krikbuzz-docker-demo-secret-change-in-prod
+      AUTO_START_SIMULATOR: "false"
+      CORS_ORIGIN: "*"
+    ports:
+      - "4002:4000"
+    depends_on:
+      - mongo
+      - redis
+
+volumes:
+  mongo_data:

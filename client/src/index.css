@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0A0E17;
+  --bg-card: #111827;
+  --border-subtle: #1E293B;
+  --accent-emerald: #00E676;
+  --accent-amber: #FFB300;
+  --accent-crimson: #FF3D57;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  background-image: radial-gradient(circle at 18% 0%, rgba(0, 230, 118, 0.08), transparent 38%),
+    radial-gradient(circle at 86% 10%, rgba(255, 179, 0, 0.05), transparent 35%);
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-card {
+  background: rgba(17, 24, 39, 0.88);
+  border: 1px solid #1E293B;
+  backdrop-filter: blur(12px);
+}
+
+.emerald-glow {
+  box-shadow: 0 0 28px rgba(0, 230, 118, 0.2);
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+}
+
+.live-dot {
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes slideInBall {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-ball-in {
+  animation: slideInBall 0.28s ease-out;
+}
+
+/* Subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #243044;
+  border-radius: 9999px;
+}
